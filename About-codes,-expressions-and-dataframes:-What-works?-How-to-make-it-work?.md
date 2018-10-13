@@ -17,7 +17,7 @@ The framework has been developed using standard medical codes (ATC, ICD) and the
 The code column should be of the datatype string. Columns with pure integer codes (integer datatype) may work in some cases, but it remains to be tested more. For instance, numbers cannot be sliced or searched for sub-content as long as it is an integer. This means that start notation will not work, unless the column is first converted to a string datatype.
 
 ## Mixed and Missing codes
-Sometimes before cleaning the data, it may appear that a column is a string column, but it is really a mixed column. This is a common problem in several code systems where most codes are a mixture of numbers and letters (4AB02), but some codes may be pure integers (71). The DRG coding systems have several such codes and this may lead the initial dataframe to have a mixed datatype. The user should clean the data and transform the data so it is in a strong datformat (using ´´df[col]=df.col.astype(str)´´ to avoid problems. 
+Sometimes before cleaning the data, it may appear that a column is a string column, but it is really a mixed column. This is a common problem in several code systems where most codes are a mixture of numbers and letters (4AB02), but some codes may be pure integers (71). The DRG coding systems have several such codes and this may lead the initial dataframe to have a mixed datatype. The user should clean the data and transform the data so it is in a strong datformat (using ``df[col]=df.col.astype(str)`` to avoid problems. 
 
 ## Missing values in a code column
 Observations with missing values may make it impossible to create a pure string column (since some observations are missing). If you have missing values in the code column, these can be replaced by empty strings:
@@ -29,7 +29,7 @@ df[col] = df[col].fillna('') before converting everything to a string:
 We would like to support this since it speeds up many functions, but it is difficult to support this and at the same time support code columns with multiple codes in one cell (in which case there should be two categories in a cell, but this is not possible with the categorical datatype. We may be able to infer the datatype and make separate functions depending on the datatype, but so far we have developed Snotra on the assumption that the code columis of a string datatype and not a categorical datatype.
 
 ## Date columns
-The columns refering to dates should be have the dataformat datetime (not strings).
+The columns refering to dates should be have the dataformat datetime (not strings). The default date column for when an event happens (or start) is the column in the dataframe labelled 'date.' The default column for when an event ends is event_end (if there is an end date). In addition to date and event_end, some functions (eg. stringify duration) can use a duration column to calculate the end. For instance, a prescription may have a start date and an integer column indicating for how many days the prescription is supposed to last. The duration column should be an numeric column.
 
 ## Individual identification number
 Each event should be associated with a person using a column with integers and by defauld we assume this column has the name "pid" (person identifier'). In many cases it is best if this is also used as an index column because this anables the use of methods on series that rely on 'pid' These are methods that require informaiton about the identification and when the pid is in the index even a series of other values also include information about the id. 
