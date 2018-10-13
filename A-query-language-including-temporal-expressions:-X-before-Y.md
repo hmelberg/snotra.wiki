@@ -12,7 +12,7 @@ Answering such questions is sometimes relatively easy using modern computer prog
 
     df.count_persons(expr, col=ncmp)
 
-The structure of these queries is as follows: 
+**The structure of these queries is as follows:** 
 - **Specify an event using a code or an expression** 
 The event could be that the patient received a special medical code (like 4AB02) or that she was measured with high blood sugar (glucose>8). It is also allowed to use logical operators (anr, or, not) and special code notation like stars (capture all codes starting with a pattern), hyphens (all codes for numbers counting up between the hyphen) and colon (all codes from the codebok that exist between the codes):
 
@@ -79,8 +79,10 @@ The notation to specify variatios is very flexible and if desired it can be used
 
 In short, when you want to try out different alternatives, use a question mark in the expression followed by a list of the alternatives you want to try out in square brackets.
 
+Note that adding multiple alternatives to several of the options, greatly increases the number of queries that need to be run. Two variables each with two options, means four deparate queries, but three variables each with three options each require 27 different runs. The more queries you ask for, the more time it will take to get the answers. Internally Snotra tries to reduce the time it takes to run different variations of the same query by remembering the parts of the expression that is similar to queries already evaluated. Still, the user is advised to be carefult when specifying many options.
+
 # Conditions depending on the event number
-Sometimes we would ike to know whether an intervention occurs early in the treatment. To do so, use the special keyword ´´events´´:
+Sometimes we would like to know whether an intervention occurs early in the treatment. To do so, use the special keyword ´´events´´:
 
     4AB02 before 10th event
 
