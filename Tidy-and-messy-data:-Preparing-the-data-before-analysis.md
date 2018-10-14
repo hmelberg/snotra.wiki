@@ -1,5 +1,7 @@
+The problem: Cells with single or multiple values?
+In some datasets the information about the codes associated with an event is split into several columns. In other datasets you may find that the multiple codes are put together in a single column with comma separated values. And sometimes the data is organized in both ways. These differences create a challenge because methods that work on single cell columns will not work on multiple-cell columns. An example may make the problem clearer
 
-In patient databases there are typically information about the diagnosis of the patient. Often there is more than one diagnosis. Sometimes this information is split into several columns. Other time codes are comma separated in a single column. Here is an example where some patients are recorded with one and other patients are recorded with two diagnosis at the same event. 
+Here is an example where some patients are recorded with one and other patients are recorded with two diagnosis at the same event. 
 
 ### Hospital events for persons (pid), at different dates and associated diagnosis
                 
@@ -29,13 +31,8 @@ This is an example of what one might call 'messy' data since the column with the
 |7     |    2015-02-02 |      |K51
 |9     |    2015-02-20 | I50| K50
 
-To split values in a single column into several colums with single values, we use the following line:
-
-    expanded = df.icd.str.split(',', expand=True).add_prefix('icd_')
-
-Now there is only a single icd in a column, but we have two or more columns. Often we may end up with very many colums. 
-
-It is possible to organize the data in both ways and there are advantages and disadvantages of both. A disadvantage of the splitted format, is that it may up taking a lot of memory since it will have many empty rows. Some people get more than 20 codes, which means that we have to have 20 columns and those with only 1 diagnosis will be recorded with nineteen missing values. On the other hand, many methods assume single values in  cells. For instaces, to count the number of times a code is used, we cannot use a df.icd.value_counts() because this would split the codes.
+### Advantages and disadvantages
+A disadvantage of this splitted format, is that it may up taking a lot of memory since it will have many empty rows. Some people get more than 20 codes, which means that we have to have 20 columns and those with only 1 diagnosis will be recorded with nineteen missing values. On the other hand, many methods assume single values in  cells. For instaces, to count the number of times a code is used, we cannot use a df.icd.value_counts() because this would split the codes.
 
 The alternative, however, is also problematic since we have to perform some small pandas acrobatics in order to do a value count when what we are interested in is located in many columns:
 
@@ -65,6 +62,33 @@ This is cumbersome and in order to solve this, Snotra allows the use of special 
 The first is self-explanatory, but the difference between last two may need some explanation. icd_1-icd20 creates a list starting from the lowest number icd_1 and counts up, in steps of 1, to the last, icd_20. This means that it will include icd_1, icd_2, ... , icd_19, icd_20, but it will not include, for instance icd_1b. icd_1:icd_20 will include everything that is in the column list bettween (and including) icd_1 and icd_20. If, for instance ncmp_1 is located between the two in the dataframe, it will be included.  
 
 
+### Why not force users to choose one structure
+One option when faced with these data structures, is to make the user transform the data to one structure and create methods and functions that only work on that structure. For instance, if you  have multiple value cells, you can create sinvle-value cells by splitting the content of the column into multiple columns:
+
+    expanded = df.icd.str.split(',', expand=True).add_prefix('icd_')
+
+Now there is only a single icd in a column, but we have two or more columns. Often we may end up with very many colums. 
+
+Alternatively one might merge the content of multiple columns:
+
+    merged = expanded.iloc[:,0].str.cat(expanded.iloc[:,1:], sep=',')
+
+There are many advantages of having one consistent data structure, but forcing the user to choose one seems like a bad idea. It is possible to organize the data in both ways and there are advantages and disadvantages of both. From a design perespective it would be easier for those making the library. However, forcing the user to choose one risk disqualyfying some who already have data and algorithms build one one structure. 
+
+### I am free to choose, should one strucure be preferred?
+If we were to recommend a structure, a single value format is sometimes faster and easier to work with. It allows the use of df[col1, col2].isin['K50', 'K51'] which is a fast method when searching for events with different codes. With multiple valued cells we have to use df.col_1.str.contains() on each column and then aggregate it for the same result. 
+
+### Still not tidy?
+One might argue that the singe-valued multiple column format is not really tidy. It has been argued that data with labels like icd_1, icd_2 indicate that something is wrong with the structure. Insttead we could have had multiple rows for each event - one row for each diagnosis. In some cases such a structure could be useful, but the methods in Snotra is not designed to handle this kind of structure. In Snotra all information form each event is assumed to be in the same row.
+
+
+### Why a tabular structure and not a database?
+If one really were to try to create a long tidy data structure, one would either have to repeat some information frequently (like gender and age which would have to be associated with all registrations of every event), or one would have to move to a database structure. One would then have separate tables with information about the persons and another table with information about events. This is clearly a much more memory efficient structure. 
+
+On the other hand, having the data in a tabular format often makes it easier to analyse the data based on selections and sub-categories. The implicit structure in a tabular structure also makes it possible to express logical connections like 'before' and 'after' easier (positionally in the data given the sorting the user has done i.e. not necessarily or only based on the date). Logically it is not impossible to adapt the methods and the query syntax to a database structure. Depending on outside interest and support, Snotra may move in that direction, but for the time being Snotra requires data in a tabular/dataframe format. 
+
+### Speed and memory
+Snotra has been used with datasets that have more than twenty million events. Going beyond that is possible, but it cannot deal with data larger than memory. Moreover, some methods may take a long time when dealing with hundred millon events. Depending on the interest and support, we may try to explore using Dask instead of Pandas as a backend for some operations to achieve more speed and the ability to handle datasets that are larger than memory. 
 
 
 
