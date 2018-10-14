@@ -1,4 +1,4 @@
-The problem: Cells with single or multiple values?
+## The problem: Cells with single or multiple values?
 In some datasets the information about the codes associated with an event is split into several columns. In other datasets you may find that the multiple codes are put together in a single column with comma separated values. And sometimes the data is organized in both ways. These differences create a challenge because methods that work on single cell columns will not work on multiple-cell columns. An example may make the problem clearer
 
 Here is an example where some patients are recorded with one and other patients are recorded with two diagnosis at the same event. 
