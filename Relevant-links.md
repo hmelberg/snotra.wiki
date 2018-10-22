@@ -3,7 +3,7 @@
 
 [Observational Health Data Sciences and Informatics](https://www.ohdsi.org/)
 
-[Validate - An R package to validate data
+[Validate - An R package to validate data]
 (https://cran.r-project.org/web/packages/validate/vignettes/introduction.html)
 
 [rEHR: An R package for manipulating and analysing Electronic Health Record data](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0171784)
