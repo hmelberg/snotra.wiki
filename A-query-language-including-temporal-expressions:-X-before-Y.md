@@ -4,7 +4,7 @@ Many questions in medical research involve time:
 * How many cancer patients get chemotherapy within 100 days before they die?
 * How many diabetes patients experience more than five events with high levels of blood sugar in a year?
 
-Answering such questions is sometimes relatively easy using modern computer programming and databases, but some are suprisingly difficult. In order to make it easier, Sotra uses an approach that mimics the waw these phrases are expressed in natural language. Here are some examples of possible queries, to count the number of people satisfying various conditions in a dataframe with event level data. 
+Answering such questions is sometimes relatively easy using modern computer programming and databases, but some are suprisingly difficult. In order to make it easier, Sotra uses an approach that mimics the way these phrases are expressed in natural language. Here are some examples of possible queries, to count the number of people satisfying various conditions in a dataframe with event level data. 
 
     expr = '4AB02 before 4AB04'
     expr = 'min 2 of 4AB02 before 1st of 4AB04'
