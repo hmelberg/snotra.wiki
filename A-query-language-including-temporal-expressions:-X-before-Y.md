@@ -10,11 +10,11 @@ Answering such questions is sometimes relatively easy using modern computer prog
     expr = 'min 2 of 4AB02 before 1st of 4AB04'
     expr = 'min 5 of blood_sugar>8 within 365 days
 
-    df.count_persons(expr, col=ncmp)
+    df.count_persons(expr, col='ncmp')
 
 **The structure of these queries is as follows:** 
 - **Specify an event using a code or an expression** 
-The event could be that the patient received a special medical code (like 4AB02) or that she was measured with high blood sugar (glucose>8). It is also allowed to use logical operators (anr, or, not) and special code notation like stars (capture all codes starting with a pattern), hyphens (all codes for numbers counting up between the hyphen) and colon (all codes from the codebok that exist between the codes):
+The event could be that the patient received a special medical code (like 4AB02) or that she was measured with high blood sugar (glucose>8). It is also allowed to use logical operators (and, or, not) and special code notation like stars (capture all codes starting with a pattern), hyphens (all codes for numbers counting up between the hyphen) and colon (all codes from the codebok that exist between the codes):
 
     K50*              # Patients who have had a diagnosis starting with K50
     K50* and not K51*  # Patients who have had a diagnosis starting with K50, but never had  diagnosis starting with K51
@@ -40,13 +40,13 @@ The following prefixes are allowed:
 - 1st, 2nd, 3rd ... # Specifies the position of an event
 - first/last 5      # Selects the first/last n number of the event
 
-This makes is possible to perform quite complex queries. For instance, to count or select persons with more than 2 events of a diagnosis, who also have at least five events with a given pharmaceutical (X) before the third of another (Y):
+This makes it possible to perform quite complex queries. For instance, to count or select persons with more than 2 events of a diagnosis, who also have at least five events with a given pharmaceutical (X) before the third of another (Y):
 
     (min 2 of K50) and (first 5 of X before 3rd of Y)
   
 It is also possible to uese the code prefixes on expressions, not only codes. In the example below, we capture patients who have at least five events in hospital when they stayed for more than six days all within a 100 day period after a surgery code:
 
-    min 5 length_of_stay>6 within 100 days after N8dde
+    min 5 length_of_stay > 6 within 100 days after N8dde
 
 With expressions it is also possisible to use a function - sum - to count the number of patients who received a dose that cumulatively exceeded a given limit:
 
@@ -79,7 +79,7 @@ The notation to specify variatios is very flexible and if desired it can be used
 
 In short, when you want to try out different alternatives, use a question mark in the expression followed by a list of the alternatives you want to try out in square brackets.
 
-Note that adding multiple alternatives to several of the options, greatly increases the number of queries that need to be run. Two variables each with two options, means four deparate queries, but three variables each with three options each require 27 different runs. The more queries you ask for, the more time it will take to get the answers. Internally Snotra tries to reduce the time it takes to run different variations of the same query by remembering the parts of the expression that is similar to queries already evaluated. Still, the user is advised to be carefult when specifying many options.
+Note that adding multiple alternatives to several of the options, greatly increases the number of queries that need to be run. Two variables each with two options, means four separate queries, but three variables with three options each require 27 different runs. The more queries you ask for, the more time it will take to get the answers. Internally Snotra tries to reduce the time it takes to run different variations of the same query by remembering the parts of the expression that is similar to queries already evaluated. Still, the user is advised to be carefult when specifying many options.
 
 # Conditions depending on the event number
 Sometimes we would like to know whether an intervention occurs early in the treatment. To do so, use the special keyword ´´events´´:
