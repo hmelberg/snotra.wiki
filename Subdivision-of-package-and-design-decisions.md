@@ -7,7 +7,7 @@ Main use:
 - expand (provide complete list of codes based on shorthand code syntax with stars, hyphen and colon)
 - storage for different/multiple codebooks, add, delete (of course)
 - storage and quick access for (named and multiple) codelists (for given diseases i.e. all codes that belong to diabetes)
-- code conversion (eg from icd 10 to 9, or from icd to snowmed)
+- code conversion (eg from icd 10 to 9, or from icd to snomed)
 - updating of codes (new codebook)
 
 *2. Read/extract from multiple files*
