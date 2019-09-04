@@ -7,6 +7,8 @@ Main use:
 - expand (provide complete list of codes based on shorthand code syntax with stars, hyphen and colon)
 - storage for different/multiple codebooks, add, delete (of course)
 - storage and quick access for (named and multiple) codelists (for given diseases i.e. all codes that belong to diabetes)
+- code conversion (eg from icd 10 to 9, or from icd to snowmed)
+- updating of codes (new codebook)
 
 #2. Read/extract from multiple files#
 - If the user has multiple files (eg annual files of hospital data) it should be easy to read some/all columns, for a selected group of individuals (all events of patients with diabetes, or just all diabetes events) even if the columns have changed name (so need some kind of schema) and some of the columns may need new coding (say ethnicity or missing value was changed at some point in time).
